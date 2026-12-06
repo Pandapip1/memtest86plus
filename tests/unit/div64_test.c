@@ -13,6 +13,15 @@ typedef struct {
 
 static const vector_t vectors[] = {
     { 10, 3, 3 },
+    { 7, 0, 0 },
+    { 0, 5, 0 },
+    { 1ULL << 53, (1ULL << 53) + 1, 0 },
+    { (1ULL << 53) + 1, 1, (1ULL << 53) + 1 },
+    { UINT64_MAX, 3, 0x5555555555555555ULL },
+    { UINT64_MAX, UINT64_MAX, 1 },
+    { UINT64_MAX, 1, UINT64_MAX },
+    { UINT64_MAX - 1, UINT64_MAX, 0 },
+    { 0x8000000000000001ULL, 2, 0x4000000000000000ULL },
 };
 
 int main(void)
