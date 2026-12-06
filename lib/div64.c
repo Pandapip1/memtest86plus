@@ -4,10 +4,19 @@
 #include <stdint.h>
 
 // Implement the 64-bit division primitive. This is only needed for 32-bit
-// builds. We don't use this for anything critical, so a floating-point
-// approximation is good enough.
+// builds. Use exact integer shift-and-subtract division, so the result is
+// exact for all 64-bit operands and no FPU is needed.
 
 uint64_t __udivdi3(uint64_t num, uint64_t den)
 {
-    return (uint64_t)((double)num / (double)den);
+    uint64_t quot = 0, rem = 0;
+    if (den == 0) return 0;
+    for (int i = 63; i >= 0; i--) {
+        rem = (rem << 1) | ((num >> i) & 1);
+        if (rem >= den) {
+            rem -= den;
+            quot |= (uint64_t)1 << i;
+        }
+    }
+    return quot;
 }
