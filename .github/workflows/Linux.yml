@@ -79,3 +79,23 @@ jobs:
             exit 0
           fi
           make -j 2 CC="${{matrix.compiler}}" iso
+
+  unit-tests:
+    name: unit tests ${{ matrix.m32 == '-m32' && '(32-bit)' || '(64-bit)' }}
+    runs-on: ubuntu-24.04
+
+    strategy:
+      fail-fast: false
+      matrix:
+        m32: ['', '-m32']
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Linux Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install build-essential gcc-multilib -y
+
+      - name: Run unit tests
+        run: make -C tests/unit M32=${{ matrix.m32 }}
